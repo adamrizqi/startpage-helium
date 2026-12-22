@@ -1,0 +1,89 @@
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react'
+import { HeroCapsule } from './components/HeroCapsule'
+import { QuickLinks } from './components/QuickLinks'
+import { Scratchpad } from './components/Scratchpad'
+import { SettingsPanel } from './components/SettingsPanel'
+import { TopBar } from './components/TopBar'
+import {
+  loadSettings,
+  saveSettings,
+  wallpaperById,
+  type Settings,
+} from './lib/preferences'
+
+export default function App() {
+  const [settings, setSettings] = useState<Settings>(loadSettings)
+  const [settingsOpen, setSettingsOpen] = useState(false)
+  const [now, setNow] = useState(() => new Date())
+
+  const wallpaper = useMemo(
+    () => wallpaperById(settings.wallpaper),
+    [settings.wallpaper],
+  )
+
+  const closeSettings = useCallback(() => setSettingsOpen(false), [])
+
+  useEffect(() => {
+    let timer = 0
+
+    const tick = () => {
+      setNow(new Date())
+      timer = window.setTimeout(tick, 1000 - (Date.now() % 1000) + 10)
+    }
+
+    timer = window.setTimeout(tick, 1000 - (Date.now() % 1000) + 10)
+    return () => window.clearTimeout(timer)
+  }, [])
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => saveSettings(settings), 200)
+    return () => window.clearTimeout(timer)
+  }, [settings])
+
+  useEffect(() => {
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', wallpaper.base)
+  }, [wallpaper.base])
+
+  const themeStyle = {
+    '--bg-base': wallpaper.base,
+    '--glow-a': wallpaper.a,
+    '--glow-b': wallpaper.b,
+    '--glow-c': wallpaper.c,
+    '--accent': settings.accent,
+  } as CSSProperties
+
+  return (
+    <div className="app" style={themeStyle}>
+      <div className="bg-mesh" aria-hidden="true" />
+      <div className="bg-grain" aria-hidden="true" />
+      <div className="bg-vignette" aria-hidden="true" />
+
+      <TopBar
+        now={now}
+        location={settings.location}
+        onOpenSettings={() => setSettingsOpen(true)}
+      />
+
+      <main className="stage">
+        <HeroCapsule now={now} />
+        <QuickLinks links={settings.links} />
+      </main>
+
+      <Scratchpad
+        value={settings.goal}
+        onChange={(goal) =>
+          setSettings((current) => ({ ...current, goal }))
+        }
+      />
+
+      <SettingsPanel
+        open={settingsOpen}
+        settings={settings}
+        onChange={setSettings}
+        onClose={closeSettings}
+      />
+    </div>
+  )
+}
