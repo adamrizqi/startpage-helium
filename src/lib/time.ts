@@ -1,11 +1,16 @@
-const fullDate = new Intl.DateTimeFormat('id-ID', {
+const locale =
+  typeof navigator !== 'undefined' && navigator.language
+    ? navigator.language
+    : 'id-ID'
+
+const fullDate = new Intl.DateTimeFormat(locale, {
   weekday: 'long',
   day: 'numeric',
   month: 'long',
   year: 'numeric',
 })
 
-const shortDate = new Intl.DateTimeFormat('id-ID', {
+const shortDate = new Intl.DateTimeFormat(locale, {
   weekday: 'short',
   day: 'numeric',
   month: 'short',
