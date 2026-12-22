@@ -2,8 +2,7 @@
 
 A lightweight startpage / new tab for Helium Browser. A large clock, quick search, quick links, and a focus scratchpad on one screen, with a CSS glass effect.
 
-<img width="2880" height="1800" alt="image" src="https://github.com/user-attachments/assets/23eb660d-4c6d-4adb-84e9-31012e076be4" />
-
+![Preview](docs/preview.png)
 
 ## Features
 
