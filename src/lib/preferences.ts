@@ -1,5 +1,8 @@
 type WallpaperId = 'midnight' | 'ocean' | 'dusk' | 'graphite'
 
+export type PosX = 'left' | 'center' | 'right'
+export type PosY = 'top' | 'center' | 'bottom'
+
 export type QuickLink = {
   id: string
   label: string
@@ -10,6 +13,8 @@ export type Settings = {
   wallpaper: WallpaperId
   accent: string
   location: string
+  posX: PosX
+  posY: PosY
   links: QuickLink[]
   goal: string
 }
@@ -75,6 +80,8 @@ export function defaultSettings(): Settings {
     wallpaper: 'midnight',
     accent: ACCENTS[0].value,
     location: '',
+    posX: 'center',
+    posY: 'center',
     links: [],
     goal: '',
   }
@@ -160,11 +167,19 @@ export function loadSettings(): Settings {
 
     const storedLinks = readLinks(data.links)
     const links = storedLinks && !isLegacyDefaults(storedLinks) ? storedLinks : []
+    const posX: PosX = ['left', 'center', 'right'].includes(data.posX as string)
+      ? (data.posX as PosX)
+      : fallback.posX
+    const posY: PosY = ['top', 'center', 'bottom'].includes(data.posY as string)
+      ? (data.posY as PosY)
+      : fallback.posY
 
     return {
       wallpaper,
       accent,
       location: typeof data.location === 'string' ? data.location.slice(0, 40) : '',
+      posX,
+      posY,
       links,
       goal: typeof data.goal === 'string' ? data.goal.slice(0, 4000) : '',
     }

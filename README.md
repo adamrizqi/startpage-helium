@@ -11,7 +11,7 @@ Startpage / new tab ringan untuk Helium Browser. Jam besar, pencarian cepat, qui
 - Quick links kosong secara default; tambah/edit dari Pengaturan, ikon diambil otomatis dari favicon situs.
 - Scratchpad "Fokus hari ini" yang tersimpan otomatis.
 - Lokasi di top bar bisa diganti; kosongkan untuk memakai nama kota dari zona waktu.
-- 4 wallpaper, 6 warna aksen, semua data tersimpan di `localStorage`.
+- 4 wallpaper, 6 warna aksen, posisi horizontal/vertikal jam & quick links, semua data tersimpan di `localStorage`.
 - Kaca CSS ringan (`backdrop-filter`), tanpa WebGL dan tanpa aset eksternal.
 
 ## Pakai sebagai ekstensi lokal

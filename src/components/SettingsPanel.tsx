@@ -6,6 +6,8 @@ import {
   linkName,
   MAX_LINKS,
   WALLPAPERS,
+  type PosX,
+  type PosY,
   type QuickLink,
   type Settings,
   type Wallpaper,
@@ -22,6 +24,18 @@ type Props = {
 
 const FOCUSABLE =
   'button:not([disabled]), a[href], input, textarea, select, [tabindex]:not([tabindex="-1"])'
+
+const POS_X_OPTIONS: { value: PosX; label: string }[] = [
+  { value: 'left', label: 'Kiri' },
+  { value: 'center', label: 'Tengah' },
+  { value: 'right', label: 'Kanan' },
+]
+
+const POS_Y_OPTIONS: { value: PosY; label: string }[] = [
+  { value: 'top', label: 'Atas' },
+  { value: 'center', label: 'Tengah' },
+  { value: 'bottom', label: 'Bawah' },
+]
 
 function wallpaperPreview(wallpaper: Wallpaper): CSSProperties {
   return {
@@ -182,6 +196,46 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
                   onClick={() => update({ accent: accent.value })}
                 />
               ))}
+            </div>
+          </section>
+
+          <section className="settings-section" aria-labelledby="setting-position">
+            <h3 id="setting-position" className="settings-label">
+              Posisi jam &amp; quick links
+            </h3>
+            <div className="position-row">
+              <span className="position-label">Horizontal</span>
+              <div className="segmented">
+                {POS_X_OPTIONS.map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    className="segmented-item"
+                    data-active={settings.posX === option.value}
+                    aria-pressed={settings.posX === option.value}
+                    onClick={() => update({ posX: option.value })}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="position-row">
+              <span className="position-label">Vertikal</span>
+              <div className="segmented">
+                {POS_Y_OPTIONS.map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    className="segmented-item"
+                    data-active={settings.posY === option.value}
+                    aria-pressed={settings.posY === option.value}
+                    onClick={() => update({ posY: option.value })}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
             </div>
           </section>
 

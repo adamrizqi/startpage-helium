@@ -66,7 +66,7 @@ export default function App() {
         onOpenSettings={() => setSettingsOpen(true)}
       />
 
-      <main className="stage">
+      <main className="stage" data-pos-x={settings.posX} data-pos-y={settings.posY}>
         <HeroCapsule now={now} />
         <QuickLinks links={settings.links} />
       </main>
