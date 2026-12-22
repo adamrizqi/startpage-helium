@@ -68,6 +68,7 @@ export default function App() {
 
       <main
         className="stage"
+        data-offset={settings.offsetX !== 0 || settings.offsetY !== 0 ? 'true' : undefined}
         style={
           {
             '--offset-x': `${settings.offsetX}px`,
