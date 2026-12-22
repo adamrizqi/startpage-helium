@@ -5,6 +5,11 @@ import { Scratchpad } from './components/Scratchpad'
 import { SettingsPanel } from './components/SettingsPanel'
 import { TopBar } from './components/TopBar'
 import {
+  clearBackground,
+  loadBackground,
+  saveBackground,
+} from './lib/background'
+import {
   loadSettings,
   saveSettings,
   wallpaperById,
@@ -13,6 +18,7 @@ import {
 
 export default function App() {
   const [settings, setSettings] = useState<Settings>(loadSettings)
+  const [background, setBackground] = useState<string | null>(loadBackground)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [now, setNow] = useState(() => new Date())
 
@@ -22,6 +28,17 @@ export default function App() {
   )
 
   const closeSettings = useCallback(() => setSettingsOpen(false), [])
+
+  const changeBackground = useCallback((next: string | null): boolean => {
+    if (next === null) {
+      clearBackground()
+      setBackground(null)
+      return true
+    }
+    if (!saveBackground(next)) return false
+    setBackground(next)
+    return true
+  }, [])
 
   useEffect(() => {
     let timer = 0
@@ -61,6 +78,9 @@ export default function App() {
   return (
     <div className="app" style={themeStyle}>
       <div className="bg-mesh" aria-hidden="true" />
+      {background && (
+        <img className="bg-custom" src={background} alt="" aria-hidden="true" />
+      )}
       <div className="bg-grain" aria-hidden="true" />
       <div className="bg-vignette" aria-hidden="true" />
 
@@ -100,7 +120,9 @@ export default function App() {
       <SettingsPanel
         open={settingsOpen}
         settings={settings}
+        background={background}
         onChange={setSettings}
+        onBackgroundChange={changeBackground}
         onClose={closeSettings}
       />
     </div>

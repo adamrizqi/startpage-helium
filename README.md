@@ -12,9 +12,10 @@ A lightweight startpage / new tab for Helium Browser. A large clock, quick searc
 - Auto-saving "Today's focus" scratchpad.
 - Top bar location can be overridden; leave it empty to use the city name from your time zone.
 - 4 wallpapers, 6 accent colors, and manual X/Y pixel offsets for the clock and quick links (0 = center, positive = right/down).
+- Custom background image upload (JPG, PNG, WebP, GIF, or AVIF). Images are resized to max 1920 px, compressed, and stored locally in `localStorage`.
 - English and Indonesian interface; English is the default. Dates follow the same language.
 - Lightweight CSS glass (`backdrop-filter`), no WebGL, no external assets.
-- All settings are stored in `localStorage` (`startpage.preferences.v1`).
+- All settings are stored in `localStorage` (`startpage.preferences.v1`); a custom background uses its own key (`startpage.background.v1`).
 
 ## Settings
 
@@ -22,6 +23,7 @@ Click the settings icon in the top right:
 
 - **Language**: English or Indonesian.
 - **Wallpaper**: Midnight, Ocean, Dusk, Graphite.
+- **Custom background**: upload or replace an image, or remove it to return to the wallpaper preset.
 - **Accent color**: 6 choices.
 - **Clock**: show or hide seconds.
 - **Clock & quick links position**: manual X and Y offset inputs in px.

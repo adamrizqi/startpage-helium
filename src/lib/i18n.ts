@@ -9,6 +9,18 @@ const EN = {
   languageEnglish: 'English',
   languageIndonesian: 'Indonesian',
   wallpaper: 'Wallpaper',
+  background: 'Custom background',
+  backgroundUpload: 'Upload image',
+  backgroundReplace: 'Replace image',
+  backgroundRemove: 'Remove',
+  backgroundProcessing: 'Processing…',
+  backgroundPreviewAlt: 'Custom background preview',
+  backgroundNote:
+    'JPG, PNG, WebP, GIF, or AVIF. Resized to max 1920 px and stored locally in your browser. Overrides the wallpaper preset.',
+  backgroundErrorUnsupported: 'Unsupported file. Use JPG, PNG, WebP, GIF, or AVIF.',
+  backgroundErrorTooLarge:
+    'Image is too large to store. Try a smaller or simpler image.',
+  backgroundErrorSave: 'Not enough browser storage to save this background.',
   accent: 'Accent color',
   accentAria: (name: string) => `Accent ${name}`,
   clock: 'Clock',
@@ -61,6 +73,20 @@ const ID: Strings = {
   languageEnglish: 'English',
   languageIndonesian: 'Indonesia',
   wallpaper: 'Wallpaper',
+  background: 'Latar belakang kustom',
+  backgroundUpload: 'Unggah gambar',
+  backgroundReplace: 'Ganti gambar',
+  backgroundRemove: 'Hapus',
+  backgroundProcessing: 'Memproses…',
+  backgroundPreviewAlt: 'Pratinjau latar belakang kustom',
+  backgroundNote:
+    'JPG, PNG, WebP, GIF, atau AVIF. Diperkecil maks. 1920 px dan disimpan lokal di browser. Menggantikan wallpaper preset.',
+  backgroundErrorUnsupported:
+    'Format tidak didukung. Pakai JPG, PNG, WebP, GIF, atau AVIF.',
+  backgroundErrorTooLarge:
+    'Gambar terlalu besar untuk disimpan. Coba gambar yang lebih kecil atau lebih sederhana.',
+  backgroundErrorSave:
+    'Ruang penyimpanan browser tidak cukup untuk menyimpan latar ini.',
   accent: 'Warna aksen',
   accentAria: (name) => `Aksen ${name}`,
   clock: 'Jam',

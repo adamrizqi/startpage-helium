@@ -121,6 +121,17 @@ a {
     );
 }
 
+.bg-custom {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  filter: brightness(0.72) saturate(1.05);
+}
+
 .bg-grain {
   z-index: 1;
   opacity: 0.035;
@@ -830,6 +841,46 @@ a {
 .switch[data-on="true"] > span {
   transform: translateX(16px);
   background: #fff;
+}
+
+.background-file {
+  display: none;
+}
+
+.background-preview {
+  height: 104px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.background-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.background-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.background-actions .add-link {
+  flex: 1;
+  min-width: 0;
+  padding: 0 12px;
+}
+
+.background-actions .reset-button {
+  height: 36px;
+  border-radius: 11px;
+}
+
+.settings-error {
+  color: #fda4af;
 }
 
 .language-row {

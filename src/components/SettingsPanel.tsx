@@ -1,5 +1,9 @@
-import { MapPin, Plus, RotateCcw, Trash2, X } from 'lucide-react'
+import { ImagePlus, MapPin, Plus, RotateCcw, Trash2, X } from 'lucide-react'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import {
+  BackgroundError,
+  fileToBackground,
+} from '../lib/background'
 import {
   ACCENTS,
   defaultSettings,
@@ -18,7 +22,9 @@ import { Favicon } from './Favicon'
 type Props = {
   open: boolean
   settings: Settings
+  background: string | null
   onChange: (settings: Settings) => void
+  onBackgroundChange: (next: string | null) => boolean
   onClose: () => void
 }
 
@@ -43,12 +49,22 @@ function wallpaperPreview(wallpaper: Wallpaper): CSSProperties {
   }
 }
 
-export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
+export function SettingsPanel({
+  open,
+  settings,
+  background,
+  onChange,
+  onBackgroundChange,
+  onClose,
+}: Props) {
   const panelRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
   const onCloseRef = useRef(onClose)
   const [offsetX, setOffsetX] = useState(String(settings.offsetX))
   const [offsetY, setOffsetY] = useState(String(settings.offsetY))
+  const [backgroundBusy, setBackgroundBusy] = useState(false)
+  const [backgroundError, setBackgroundError] = useState<string | null>(null)
 
   // Ref agar effect fokus tidak jalan ulang tiap settings berubah.
   useEffect(() => {
@@ -126,6 +142,33 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
     })
   }
 
+  const pickBackground = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+
+    setBackgroundError(null)
+    setBackgroundBusy(true)
+    try {
+      const dataUrl = await fileToBackground(file)
+      if (!onBackgroundChange(dataUrl)) setBackgroundError(t.backgroundErrorSave)
+    } catch (error) {
+      const code = error instanceof BackgroundError ? error.code : 'unsupported'
+      setBackgroundError(
+        code === 'too-large'
+          ? t.backgroundErrorTooLarge
+          : t.backgroundErrorUnsupported,
+      )
+    } finally {
+      setBackgroundBusy(false)
+    }
+  }
+
+  const removeBackground = () => {
+    setBackgroundError(null)
+    onBackgroundChange(null)
+  }
+
   return (
     <div
       className="settings-overlay"
@@ -191,15 +234,68 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
                   key={wallpaper.id}
                   type="button"
                   className="wallpaper-swatch"
-                  data-active={settings.wallpaper === wallpaper.id}
-                  aria-pressed={settings.wallpaper === wallpaper.id}
-                  onClick={() => update({ wallpaper: wallpaper.id })}
+                  data-active={!background && settings.wallpaper === wallpaper.id}
+                  aria-pressed={!background && settings.wallpaper === wallpaper.id}
+                  onClick={() => {
+                    setBackgroundError(null)
+                    update({ wallpaper: wallpaper.id })
+                    if (background) onBackgroundChange(null)
+                  }}
                 >
                   <span className="swatch-preview" style={wallpaperPreview(wallpaper)} />
                   <span className="swatch-name">{wallpaper.name}</span>
                 </button>
               ))}
             </div>
+          </section>
+
+          <section className="settings-section" aria-labelledby="setting-background">
+            <h3 id="setting-background" className="settings-label">
+              {t.background}
+            </h3>
+            {background && (
+              <div className="background-preview">
+                <img src={background} alt={t.backgroundPreviewAlt} />
+              </div>
+            )}
+            <input
+              ref={fileInputRef}
+              type="file"
+              className="background-file"
+              accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+              onChange={pickBackground}
+            />
+            <div className="background-actions">
+              <button
+                type="button"
+                className="add-link"
+                disabled={backgroundBusy}
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <ImagePlus size={15} strokeWidth={2} aria-hidden="true" />
+                {backgroundBusy
+                  ? t.backgroundProcessing
+                  : background
+                    ? t.backgroundReplace
+                    : t.backgroundUpload}
+              </button>
+              {background && (
+                <button
+                  type="button"
+                  className="reset-button"
+                  onClick={removeBackground}
+                >
+                  <Trash2 size={14} strokeWidth={1.9} aria-hidden="true" />
+                  {t.backgroundRemove}
+                </button>
+              )}
+            </div>
+            {backgroundError && (
+              <p className="settings-note settings-error" role="alert">
+                {backgroundError}
+              </p>
+            )}
+            <p className="settings-note">{t.backgroundNote}</p>
           </section>
 
           <section className="settings-section" aria-labelledby="setting-accent">
@@ -396,7 +492,9 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
             onClick={() => {
               setOffsetX('0')
               setOffsetY('0')
+              setBackgroundError(null)
               onChange(defaultSettings())
+              onBackgroundChange(null)
             }}
           >
             <RotateCcw size={14} strokeWidth={1.9} aria-hidden="true" />
