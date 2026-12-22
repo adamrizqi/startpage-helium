@@ -3,9 +3,10 @@ import { SearchField } from './SearchField'
 
 type Props = {
   now: Date
+  showSeconds: boolean
 }
 
-export function HeroCapsule({ now }: Props) {
+export function HeroCapsule({ now, showSeconds }: Props) {
   const { hours, minutes, seconds } = timeParts(now)
 
   return (
@@ -14,7 +15,7 @@ export function HeroCapsule({ now }: Props) {
         <div className="clock-block">
           <time className="clock" dateTime={now.toISOString()}>
             {hours}:{minutes}
-            <span className="clock-seconds">:{seconds}</span>
+            {showSeconds && <span className="clock-seconds">:{seconds}</span>}
           </time>
           <p className="date-line">{formatFullDate(now)}</p>
         </div>

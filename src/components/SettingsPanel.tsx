@@ -194,6 +194,26 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
             </div>
           </section>
 
+          <section className="settings-section" aria-labelledby="setting-clock">
+            <h3 id="setting-clock" className="settings-label">
+              Jam
+            </h3>
+            <div className="toggle-row">
+              <span>Tampilkan detik</span>
+              <button
+                type="button"
+                role="switch"
+                className="switch"
+                aria-checked={settings.showSeconds}
+                aria-label="Tampilkan detik"
+                data-on={settings.showSeconds}
+                onClick={() => update({ showSeconds: !settings.showSeconds })}
+              >
+                <span />
+              </button>
+            </div>
+          </section>
+
           <section className="settings-section" aria-labelledby="setting-position">
             <h3 id="setting-position" className="settings-label">
               Posisi jam &amp; quick links

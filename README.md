@@ -6,6 +6,7 @@ Startpage / new tab ringan untuk Helium Browser. Jam besar, pencarian cepat, qui
 
 ## Fitur
 
+- Jam dan tanggal mengikuti bahasa & zona waktu perangkat. Detik tampil di kanan dan bisa disembunyikan dari Pengaturan.
 - Pencarian Google dengan prefix `gh:` (GitHub), `yt:` (YouTube), dan `r:` (Reddit).
 - Quick links kosong secara default; tambah/edit dari Pengaturan (maks. 8), ikon otomatis dari favicon situs, nama otomatis pakai domain kalau dikosongkan.
 - Scratchpad "Fokus hari ini" yang tersimpan otomatis.
@@ -20,6 +21,7 @@ Klik ikon pengaturan di kanan atas:
 
 - **Wallpaper**: Midnight, Ocean, Dusk, Graphite.
 - **Warna aksen**: 6 pilihan.
+- **Jam**: tampilkan/sembunyikan detik.
 - **Posisi jam & quick links**: input manual Geser X dan Geser Y (px).
 - **Lokasi di top bar**: teks bebas.
 - **Quick links**: tambah, edit nama/URL, hapus.

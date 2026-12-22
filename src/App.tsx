@@ -75,7 +75,7 @@ export default function App() {
           } as CSSProperties
         }
       >
-        <HeroCapsule now={now} />
+        <HeroCapsule now={now} showSeconds={settings.showSeconds} />
         <QuickLinks links={settings.links} />
       </main>
 

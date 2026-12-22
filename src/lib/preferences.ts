@@ -12,6 +12,7 @@ export type Settings = {
   location: string
   offsetX: number
   offsetY: number
+  showSeconds: boolean
   links: QuickLink[]
   goal: string
 }
@@ -79,6 +80,7 @@ export function defaultSettings(): Settings {
     location: '',
     offsetX: 0,
     offsetY: 0,
+    showSeconds: true,
     links: [],
     goal: '',
   }
@@ -180,6 +182,8 @@ export function loadSettings(): Settings {
       location: typeof data.location === 'string' ? data.location.slice(0, 40) : '',
       offsetX,
       offsetY,
+      showSeconds:
+        typeof data.showSeconds === 'boolean' ? data.showSeconds : fallback.showSeconds,
       links,
       goal: typeof data.goal === 'string' ? data.goal.slice(0, 4000) : '',
     }
