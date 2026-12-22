@@ -20,7 +20,7 @@ A lightweight startpage / new tab for Helium Browser. A large clock, quick searc
 - Lightweight CSS glass (`backdrop-filter`), no WebGL, no external assets.
 - All settings are stored in `localStorage` (`startpage.preferences.v1`); a custom background uses its own key (`startpage.background.v1`).
 
-## Download (no Node.js)
+## Download
 
 1. Download `startpage-helium-v1.0.0.zip` from [Releases](https://github.com/adamrizqi/startpage-helium/releases/latest).
 2. Extract the ZIP to a folder you want to keep.
