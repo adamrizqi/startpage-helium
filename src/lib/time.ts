@@ -10,13 +10,11 @@ const fullDates: Record<Language, Intl.DateTimeFormat> = {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
-    year: 'numeric',
   }),
   id: new Intl.DateTimeFormat(LOCALES.id, {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
-    year: 'numeric',
   }),
 }
 
