@@ -3,6 +3,7 @@ import { useEffect, useRef, type CSSProperties } from 'react'
 import {
   ACCENTS,
   defaultSettings,
+  linkName,
   MAX_LINKS,
   WALLPAPERS,
   type QuickLink,
@@ -102,7 +103,7 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
     update({
       links: [
         ...settings.links,
-        { id: crypto.randomUUID(), label: 'Tautan baru', url: '' },
+        { id: crypto.randomUUID(), label: '', url: '' },
       ],
     })
   }
@@ -230,7 +231,7 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
                     className="settings-input link-name-input"
                     value={link.label}
                     maxLength={40}
-                    placeholder="Nama"
+                    placeholder={link.url ? linkName('', link.url) : 'Nama (otomatis)'}
                     aria-label={`Nama tautan ${index + 1}`}
                     onChange={(event) => updateLink(link.id, { label: event.target.value })}
                   />
@@ -247,7 +248,7 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
                     type="button"
                     className="row-remove"
                     onClick={() => removeLink(link.id)}
-                    aria-label={`Hapus ${link.label || 'tautan'}`}
+                    aria-label={`Hapus ${linkName(link.label, link.url)}`}
                     title="Hapus tautan"
                   >
                     <Trash2 size={15} strokeWidth={1.8} aria-hidden="true" />
@@ -270,7 +271,7 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
               Tambah tautan
             </button>
             <p className="settings-note">
-              Ikon diambil otomatis dari favicon situs. Jika tidak tersedia, dipakai huruf awal.
+              Ikon diambil otomatis dari favicon situs. Nama kosong otomatis pakai domain.
             </p>
           </section>
         </div>

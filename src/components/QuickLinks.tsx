@@ -1,5 +1,4 @@
-import type { QuickLink } from '../lib/preferences'
-import { toHref } from '../lib/preferences'
+import { linkName, toHref, type QuickLink } from '../lib/preferences'
 import { Favicon } from './Favicon'
 
 type Props = {
@@ -11,24 +10,27 @@ export function QuickLinks({ links }: Props) {
 
   return (
     <nav className="quicklinks" aria-label="Tautan cepat">
-      {links.map((link) => (
-        <a
-          key={link.id}
-          className="quicklink glass-lite"
-          href={toHref(link.url)}
-          title={link.label}
-        >
-          <span className="quicklink-icon">
-            <Favicon
-              key={`${link.id}-${link.url}`}
-              url={link.url}
-              label={link.label}
-              className="quicklink-favicon"
-            />
-          </span>
-          <span className="quicklink-label">{link.label}</span>
-        </a>
-      ))}
+      {links.map((link) => {
+        const name = linkName(link.label, link.url)
+        return (
+          <a
+            key={link.id}
+            className="quicklink glass-lite"
+            href={toHref(link.url)}
+            title={name}
+          >
+            <span className="quicklink-icon">
+              <Favicon
+                key={`${link.id}-${link.url}`}
+                url={link.url}
+                label={name}
+                className="quicklink-favicon"
+              />
+            </span>
+            <span className="quicklink-label">{name}</span>
+          </a>
+        )
+      })}
     </nav>
   )
 }

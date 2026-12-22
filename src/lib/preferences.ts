@@ -106,6 +106,18 @@ export function toHref(url: string): string {
   return `https://${value}`
 }
 
+export function linkName(label: string, url: string): string {
+  const value = label.trim()
+  if (value) return value
+  const href = toHref(url)
+  if (href === '#') return 'Tautan'
+  try {
+    return new URL(href).hostname.replace(/^www\./i, '') || 'Tautan'
+  } catch {
+    return 'Tautan'
+  }
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
 }
