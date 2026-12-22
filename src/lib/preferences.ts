@@ -1,8 +1,5 @@
 type WallpaperId = 'midnight' | 'ocean' | 'dusk' | 'graphite'
 
-export type PosX = 'left' | 'center' | 'right'
-export type PosY = 'top' | 'center' | 'bottom'
-
 export type QuickLink = {
   id: string
   label: string
@@ -13,8 +10,8 @@ export type Settings = {
   wallpaper: WallpaperId
   accent: string
   location: string
-  posX: PosX
-  posY: PosY
+  offsetX: number
+  offsetY: number
   links: QuickLink[]
   goal: string
 }
@@ -80,8 +77,8 @@ export function defaultSettings(): Settings {
     wallpaper: 'midnight',
     accent: ACCENTS[0].value,
     location: '',
-    posX: 'center',
-    posY: 'center',
+    offsetX: 0,
+    offsetY: 0,
     links: [],
     goal: '',
   }
@@ -123,6 +120,13 @@ export function linkName(label: string, url: string): string {
   } catch {
     return 'Tautan'
   }
+}
+
+const MAX_OFFSET = 1000
+
+function readOffset(value: unknown): number {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return 0
+  return Math.max(-MAX_OFFSET, Math.min(MAX_OFFSET, Math.round(value)))
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -167,19 +171,15 @@ export function loadSettings(): Settings {
 
     const storedLinks = readLinks(data.links)
     const links = storedLinks && !isLegacyDefaults(storedLinks) ? storedLinks : []
-    const posX: PosX = ['left', 'center', 'right'].includes(data.posX as string)
-      ? (data.posX as PosX)
-      : fallback.posX
-    const posY: PosY = ['top', 'center', 'bottom'].includes(data.posY as string)
-      ? (data.posY as PosY)
-      : fallback.posY
+    const offsetX = readOffset(data.offsetX)
+    const offsetY = readOffset(data.offsetY)
 
     return {
       wallpaper,
       accent,
       location: typeof data.location === 'string' ? data.location.slice(0, 40) : '',
-      posX,
-      posY,
+      offsetX,
+      offsetY,
       links,
       goal: typeof data.goal === 'string' ? data.goal.slice(0, 4000) : '',
     }

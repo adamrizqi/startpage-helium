@@ -66,7 +66,15 @@ export default function App() {
         onOpenSettings={() => setSettingsOpen(true)}
       />
 
-      <main className="stage" data-pos-x={settings.posX} data-pos-y={settings.posY}>
+      <main
+        className="stage"
+        style={
+          {
+            '--offset-x': `${settings.offsetX}px`,
+            '--offset-y': `${settings.offsetY}px`,
+          } as CSSProperties
+        }
+      >
         <HeroCapsule now={now} />
         <QuickLinks links={settings.links} />
       </main>

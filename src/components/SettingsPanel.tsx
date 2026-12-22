@@ -1,13 +1,11 @@
 import { MapPin, Plus, RotateCcw, Trash2, X } from 'lucide-react'
-import { useEffect, useRef, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import {
   ACCENTS,
   defaultSettings,
   linkName,
   MAX_LINKS,
   WALLPAPERS,
-  type PosX,
-  type PosY,
   type QuickLink,
   type Settings,
   type Wallpaper,
@@ -25,17 +23,12 @@ type Props = {
 const FOCUSABLE =
   'button:not([disabled]), a[href], input, textarea, select, [tabindex]:not([tabindex="-1"])'
 
-const POS_X_OPTIONS: { value: PosX; label: string }[] = [
-  { value: 'left', label: 'Kiri' },
-  { value: 'center', label: 'Tengah' },
-  { value: 'right', label: 'Kanan' },
-]
-
-const POS_Y_OPTIONS: { value: PosY; label: string }[] = [
-  { value: 'top', label: 'Atas' },
-  { value: 'center', label: 'Tengah' },
-  { value: 'bottom', label: 'Bawah' },
-]
+function parseOffset(value: string): number | null {
+  if (value.trim() === '') return null
+  const parsed = Number(value)
+  if (!Number.isFinite(parsed)) return null
+  return Math.max(-1000, Math.min(1000, Math.round(parsed)))
+}
 
 function wallpaperPreview(wallpaper: Wallpaper): CSSProperties {
   return {
@@ -47,6 +40,8 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
   const panelRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
   const onCloseRef = useRef(onClose)
+  const [offsetX, setOffsetX] = useState(String(settings.offsetX))
+  const [offsetY, setOffsetY] = useState(String(settings.offsetY))
 
   // Ref agar effect fokus tidak jalan ulang tiap settings berubah.
   useEffect(() => {
@@ -203,40 +198,55 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
             <h3 id="setting-position" className="settings-label">
               Posisi jam &amp; quick links
             </h3>
-            <div className="position-row">
-              <span className="position-label">Horizontal</span>
-              <div className="segmented">
-                {POS_X_OPTIONS.map((option) => (
-                  <button
-                    key={option.value}
-                    type="button"
-                    className="segmented-item"
-                    data-active={settings.posX === option.value}
-                    aria-pressed={settings.posX === option.value}
-                    onClick={() => update({ posX: option.value })}
-                  >
-                    {option.label}
-                  </button>
-                ))}
-              </div>
+            <div className="offset-grid">
+              <label className="offset-field">
+                <span>Geser X</span>
+                <span className="offset-input-wrap">
+                  <input
+                    type="number"
+                    className="settings-input"
+                    value={offsetX}
+                    min={-1000}
+                    max={1000}
+                    step={10}
+                    inputMode="numeric"
+                    aria-label="Geser horizontal dalam piksel"
+                    onChange={(event) => {
+                      const value = event.target.value
+                      setOffsetX(value)
+                      const parsed = parseOffset(value)
+                      if (parsed !== null) update({ offsetX: parsed })
+                    }}
+                  />
+                  <span className="offset-unit">px</span>
+                </span>
+              </label>
+              <label className="offset-field">
+                <span>Geser Y</span>
+                <span className="offset-input-wrap">
+                  <input
+                    type="number"
+                    className="settings-input"
+                    value={offsetY}
+                    min={-1000}
+                    max={1000}
+                    step={10}
+                    inputMode="numeric"
+                    aria-label="Geser vertikal dalam piksel"
+                    onChange={(event) => {
+                      const value = event.target.value
+                      setOffsetY(value)
+                      const parsed = parseOffset(value)
+                      if (parsed !== null) update({ offsetY: parsed })
+                    }}
+                  />
+                  <span className="offset-unit">px</span>
+                </span>
+              </label>
             </div>
-            <div className="position-row">
-              <span className="position-label">Vertikal</span>
-              <div className="segmented">
-                {POS_Y_OPTIONS.map((option) => (
-                  <button
-                    key={option.value}
-                    type="button"
-                    className="segmented-item"
-                    data-active={settings.posY === option.value}
-                    aria-pressed={settings.posY === option.value}
-                    onClick={() => update({ posY: option.value })}
-                  >
-                    {option.label}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <p className="settings-note">
+              Positif = kanan/bawah, negatif = kiri/atas. Isi 0 untuk posisi tengah.
+            </p>
           </section>
 
           <section className="settings-section" aria-labelledby="setting-location">
@@ -338,7 +348,11 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
           <button
             type="button"
             className="reset-button"
-            onClick={() => onChange(defaultSettings())}
+            onClick={() => {
+              setOffsetX('0')
+              setOffsetY('0')
+              onChange(defaultSettings())
+            }}
           >
             <RotateCcw size={14} strokeWidth={1.9} aria-hidden="true" />
             Pulihkan default
