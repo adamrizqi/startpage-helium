@@ -1,10 +1,17 @@
 import { ArrowUpRight, Search } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import type { Language } from '../lib/i18n'
+import { strings } from '../lib/i18n'
 import { buildSearchUrl, parseQuery, SEARCH_SERVICES } from '../lib/search'
 
 const PREFIX_SERVICES = SEARCH_SERVICES.filter((service) => service.prefix)
 
-export function SearchField() {
+type Props = {
+  language: Language
+}
+
+export function SearchField({ language }: Props) {
+  const t = strings(language)
   const [value, setValue] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
   const parsed = parseQuery(value)
@@ -52,8 +59,8 @@ export function SearchField() {
   }
 
   const placeholder = parsed.explicit
-    ? parsed.service.placeholder
-    : SEARCH_SERVICES[0].placeholder
+    ? parsed.service.placeholder[language]
+    : SEARCH_SERVICES[0].placeholder[language]
 
   return (
     <div className="search-wrap">
@@ -64,7 +71,7 @@ export function SearchField() {
           value={value}
           onChange={(event) => setValue(event.target.value)}
           placeholder={placeholder}
-          aria-label="Pencarian"
+          aria-label={t.searchAria}
           type="text"
           inputMode="search"
           enterKeyHint="search"
@@ -85,14 +92,14 @@ export function SearchField() {
         <button
           type="submit"
           className="search-submit"
-          aria-label={parsed.explicit ? `Cari di ${parsed.service.label}` : 'Cari di Google'}
+          aria-label={t.searchOn(parsed.service.label)}
         >
           <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />
         </button>
       </form>
 
       <div className="search-hints">
-        <span className="hints-label">Cari di</span>
+        <span className="hints-label">{t.searchIn}</span>
         {PREFIX_SERVICES.map((service) => (
           <button
             key={service.id}
@@ -106,7 +113,7 @@ export function SearchField() {
           </button>
         ))}
         <span className="shortcut-hint" aria-hidden="true">
-          <kbd>/</kbd> fokus
+          <kbd>/</kbd> {t.focus}
         </span>
       </div>
     </div>

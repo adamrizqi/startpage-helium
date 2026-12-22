@@ -1,15 +1,19 @@
 import { MapPin, Settings2 } from 'lucide-react'
+import type { Language } from '../lib/i18n'
+import { strings } from '../lib/i18n'
 import { formatShortDate, localCity } from '../lib/time'
 
 type Props = {
   now: Date
   location: string
+  language: Language
   onOpenSettings: () => void
 }
 
-export function TopBar({ now, location, onOpenSettings }: Props) {
-  const city = location.trim() || localCity()
-  const date = formatShortDate(now)
+export function TopBar({ now, location, language, onOpenSettings }: Props) {
+  const t = strings(language)
+  const city = location.trim() || localCity(language)
+  const date = formatShortDate(now, language)
 
   return (
     <header className="topbar">
@@ -25,8 +29,8 @@ export function TopBar({ now, location, onOpenSettings }: Props) {
           type="button"
           className="icon-button glass-lite"
           onClick={onOpenSettings}
-          aria-label="Buka pengaturan"
-          title="Pengaturan"
+          aria-label={t.openSettings}
+          title={t.settings}
         >
           <Settings2 size={17} strokeWidth={1.8} aria-hidden="true" />
         </button>

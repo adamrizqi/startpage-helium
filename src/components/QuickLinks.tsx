@@ -1,17 +1,21 @@
+import type { Language } from '../lib/i18n'
+import { strings } from '../lib/i18n'
 import { linkName, toHref, type QuickLink } from '../lib/preferences'
 import { Favicon } from './Favicon'
 
 type Props = {
   links: QuickLink[]
+  language: Language
 }
 
-export function QuickLinks({ links }: Props) {
+export function QuickLinks({ links, language }: Props) {
   if (links.length === 0) return null
+  const t = strings(language)
 
   return (
-    <nav className="quicklinks" aria-label="Tautan cepat">
+    <nav className="quicklinks" aria-label={t.quickLinks}>
       {links.map((link) => {
-        const name = linkName(link.label, link.url)
+        const name = linkName(link.label, link.url, t.linkFallback)
         return (
           <a
             key={link.id}

@@ -46,6 +46,10 @@ export default function App() {
       ?.setAttribute('content', wallpaper.base)
   }, [wallpaper.base])
 
+  useEffect(() => {
+    document.documentElement.lang = settings.language
+  }, [settings.language])
+
   const themeStyle = {
     '--bg-base': wallpaper.base,
     '--glow-a': wallpaper.a,
@@ -63,6 +67,7 @@ export default function App() {
       <TopBar
         now={now}
         location={settings.location}
+        language={settings.language}
         onOpenSettings={() => setSettingsOpen(true)}
       />
 
@@ -76,12 +81,17 @@ export default function App() {
           } as CSSProperties
         }
       >
-        <HeroCapsule now={now} showSeconds={settings.showSeconds} />
-        <QuickLinks links={settings.links} />
+        <HeroCapsule
+          now={now}
+          showSeconds={settings.showSeconds}
+          language={settings.language}
+        />
+        <QuickLinks links={settings.links} language={settings.language} />
       </main>
 
       <Scratchpad
         value={settings.goal}
+        language={settings.language}
         onChange={(goal) =>
           setSettings((current) => ({ ...current, goal }))
         }

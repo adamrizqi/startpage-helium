@@ -1,35 +1,49 @@
-type SearchServiceId = 'google' | 'github' | 'youtube' | 'reddit'
+import type { Language } from './i18n'
+
+export type SearchServiceId = 'google' | 'github' | 'youtube' | 'reddit'
 
 type SearchService = {
   id: SearchServiceId
   label: string
   prefix?: string
-  placeholder: string
+  placeholder: Record<Language, string>
 }
 
 export const SEARCH_SERVICES: SearchService[] = [
   {
     id: 'google',
     label: 'Google',
-    placeholder: 'Cari di Google, atau ketik gh: · yt: · r:',
+    placeholder: {
+      en: 'Search Google, or type gh: · yt: · r:',
+      id: 'Cari di Google, atau ketik gh: · yt: · r:',
+    },
   },
   {
     id: 'github',
     label: 'GitHub',
     prefix: 'gh',
-    placeholder: 'Cari repositori di GitHub…',
+    placeholder: {
+      en: 'Search repositories on GitHub…',
+      id: 'Cari repositori di GitHub…',
+    },
   },
   {
     id: 'youtube',
     label: 'YouTube',
     prefix: 'yt',
-    placeholder: 'Cari video di YouTube…',
+    placeholder: {
+      en: 'Search videos on YouTube…',
+      id: 'Cari video di YouTube…',
+    },
   },
   {
     id: 'reddit',
     label: 'Reddit',
     prefix: 'r',
-    placeholder: 'Cari diskusi di Reddit…',
+    placeholder: {
+      en: 'Search discussions on Reddit…',
+      id: 'Cari diskusi di Reddit…',
+    },
   },
 ]
 

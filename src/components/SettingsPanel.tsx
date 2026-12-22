@@ -10,6 +10,8 @@ import {
   type Settings,
   type Wallpaper,
 } from '../lib/preferences'
+import type { Language } from '../lib/i18n'
+import { strings } from '../lib/i18n'
 import { localCity } from '../lib/time'
 import { Favicon } from './Favicon'
 
@@ -22,6 +24,11 @@ type Props = {
 
 const FOCUSABLE =
   'button:not([disabled]), a[href], input, textarea, select, [tabindex]:not([tabindex="-1"])'
+
+const LANGUAGES: { value: Language; label: 'languageEnglish' | 'languageIndonesian' }[] = [
+  { value: 'en', label: 'languageEnglish' },
+  { value: 'id', label: 'languageIndonesian' },
+]
 
 function parseOffset(value: string): number | null {
   if (value.trim() === '') return null
@@ -94,6 +101,7 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
 
   if (!open) return null
 
+  const t = strings(settings.language)
   const update = (patch: Partial<Settings>) => onChange({ ...settings, ...patch })
 
   const updateLink = (id: string, patch: Partial<QuickLink>) => {
@@ -136,25 +144,46 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
         <header className="settings-header">
           <div>
             <h2 id="settings-title" className="settings-title">
-              Pengaturan
+              {t.settingsTitle}
             </h2>
-            <p className="settings-subtitle">Tersimpan otomatis di perangkat ini</p>
+            <p className="settings-subtitle">{t.settingsSubtitle}</p>
           </div>
           <button
             ref={closeRef}
             type="button"
             className="icon-button glass-lite"
             onClick={onClose}
-            aria-label="Tutup pengaturan"
+            aria-label={t.closeSettings}
           >
             <X size={17} strokeWidth={1.9} aria-hidden="true" />
           </button>
         </header>
 
         <div className="settings-body">
+          <section className="settings-section" aria-labelledby="setting-language">
+            <h3 id="setting-language" className="settings-label">
+              {t.languageLabel}
+            </h3>
+            <div className="language-row" role="group" aria-label={t.languageLabel}>
+              {LANGUAGES.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  className="language-option"
+                  data-active={settings.language === option.value}
+                  aria-pressed={settings.language === option.value}
+                  onClick={() => update({ language: option.value })}
+                >
+                  {t[option.label]}
+                </button>
+              ))}
+            </div>
+            <p className="settings-note">{t.languageNote}</p>
+          </section>
+
           <section className="settings-section" aria-labelledby="setting-wallpaper">
             <h3 id="setting-wallpaper" className="settings-label">
-              Wallpaper
+              {t.wallpaper}
             </h3>
             <div className="wallpaper-grid">
               {WALLPAPERS.map((wallpaper) => (
@@ -175,7 +204,7 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
 
           <section className="settings-section" aria-labelledby="setting-accent">
             <h3 id="setting-accent" className="settings-label">
-              Warna aksen
+              {t.accent}
             </h3>
             <div className="accent-row">
               {ACCENTS.map((accent) => (
@@ -185,7 +214,7 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
                   className="accent-dot"
                   style={{ background: accent.value }}
                   data-active={settings.accent === accent.value}
-                  aria-label={`Aksen ${accent.name}`}
+                  aria-label={t.accentAria(accent.name)}
                   aria-pressed={settings.accent === accent.value}
                   title={accent.name}
                   onClick={() => update({ accent: accent.value })}
@@ -196,16 +225,16 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
 
           <section className="settings-section" aria-labelledby="setting-clock">
             <h3 id="setting-clock" className="settings-label">
-              Jam
+              {t.clock}
             </h3>
             <div className="toggle-row">
-              <span>Tampilkan detik</span>
+              <span>{t.showSeconds}</span>
               <button
                 type="button"
                 role="switch"
                 className="switch"
                 aria-checked={settings.showSeconds}
-                aria-label="Tampilkan detik"
+                aria-label={t.showSeconds}
                 data-on={settings.showSeconds}
                 onClick={() => update({ showSeconds: !settings.showSeconds })}
               >
@@ -216,11 +245,11 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
 
           <section className="settings-section" aria-labelledby="setting-position">
             <h3 id="setting-position" className="settings-label">
-              Posisi jam &amp; quick links
+              {t.position}
             </h3>
             <div className="offset-grid">
               <label className="offset-field">
-                <span>Geser X</span>
+                <span>{t.offsetX}</span>
                 <span className="offset-input-wrap">
                   <input
                     type="number"
@@ -230,7 +259,7 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
                     max={1000}
                     step={10}
                     inputMode="numeric"
-                    aria-label="Geser horizontal dalam piksel"
+                    aria-label={t.offsetXAria}
                     onChange={(event) => {
                       const value = event.target.value
                       setOffsetX(value)
@@ -242,7 +271,7 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
                 </span>
               </label>
               <label className="offset-field">
-                <span>Geser Y</span>
+                <span>{t.offsetY}</span>
                 <span className="offset-input-wrap">
                   <input
                     type="number"
@@ -252,7 +281,7 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
                     max={1000}
                     step={10}
                     inputMode="numeric"
-                    aria-label="Geser vertikal dalam piksel"
+                    aria-label={t.offsetYAria}
                     onChange={(event) => {
                       const value = event.target.value
                       setOffsetY(value)
@@ -264,14 +293,12 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
                 </span>
               </label>
             </div>
-            <p className="settings-note">
-              Positif = kanan/bawah, negatif = kiri/atas. Isi 0 untuk posisi tengah.
-            </p>
+            <p className="settings-note">{t.positionNote}</p>
           </section>
 
           <section className="settings-section" aria-labelledby="setting-location">
             <h3 id="setting-location" className="settings-label">
-              Lokasi di top bar
+              {t.location}
             </h3>
             <div className="location-editor">
               <MapPin size={15} strokeWidth={1.8} aria-hidden="true" />
@@ -279,22 +306,20 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
                 className="settings-input"
                 value={settings.location}
                 maxLength={32}
-                placeholder={localCity()}
-                aria-label="Teks lokasi"
+                placeholder={localCity(settings.language)}
+                aria-label={t.locationAria}
                 autoComplete="off"
                 spellCheck={false}
                 onChange={(event) => update({ location: event.target.value })}
               />
             </div>
-            <p className="settings-note">
-              Kosongkan untuk memakai nama kota otomatis dari zona waktu.
-            </p>
+            <p className="settings-note">{t.locationNote}</p>
           </section>
 
           <section className="settings-section" aria-labelledby="setting-links">
             <div className="settings-label-row">
               <h3 id="setting-links" className="settings-label">
-                Quick links
+                {t.quickLinks}
               </h3>
               <span className="settings-count">
                 {settings.links.length}/{MAX_LINKS}
@@ -316,25 +341,29 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
                     className="settings-input link-name-input"
                     value={link.label}
                     maxLength={40}
-                    placeholder={link.url ? linkName('', link.url) : 'Nama (otomatis)'}
-                    aria-label={`Nama tautan ${index + 1}`}
+                    placeholder={
+                      link.url
+                        ? linkName('', link.url, t.linkFallback)
+                        : t.linkNamePlaceholder
+                    }
+                    aria-label={t.linkNameAria(index + 1)}
                     onChange={(event) => updateLink(link.id, { label: event.target.value })}
                   />
                   <input
                     className="settings-input link-url-input"
                     value={link.url}
-                    placeholder="https://contoh.com"
+                    placeholder={t.linkUrlPlaceholder}
                     inputMode="url"
                     spellCheck={false}
-                    aria-label={`URL tautan ${index + 1}`}
+                    aria-label={t.linkUrlAria(index + 1)}
                     onChange={(event) => updateLink(link.id, { url: event.target.value })}
                   />
                   <button
                     type="button"
                     className="row-remove"
                     onClick={() => removeLink(link.id)}
-                    aria-label={`Hapus ${linkName(link.label, link.url)}`}
-                    title="Hapus tautan"
+                    aria-label={t.removeLinkAria(linkName(link.label, link.url, t.linkFallback))}
+                    title={t.removeLinkTitle}
                   >
                     <Trash2 size={15} strokeWidth={1.8} aria-hidden="true" />
                   </button>
@@ -342,7 +371,7 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
               ))}
 
               {settings.links.length === 0 && (
-                <p className="settings-note">Belum ada tautan. Tambahkan di bawah.</p>
+                <p className="settings-note">{t.noLinks}</p>
               )}
             </div>
 
@@ -353,18 +382,14 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
               disabled={settings.links.length >= MAX_LINKS}
             >
               <Plus size={15} strokeWidth={2} aria-hidden="true" />
-              Tambah tautan
+              {t.addLink}
             </button>
-            <p className="settings-note">
-              Ikon diambil otomatis dari favicon situs. Nama kosong otomatis pakai domain.
-            </p>
+            <p className="settings-note">{t.linksNote}</p>
           </section>
         </div>
 
         <footer className="settings-footer">
-          <p className="settings-footnote">
-            Data tersimpan lokal di browser. Tidak ada server, tidak ada akun.
-          </p>
+          <p className="settings-footnote">{t.footnote}</p>
           <button
             type="button"
             className="reset-button"
@@ -375,7 +400,7 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
             }}
           >
             <RotateCcw size={14} strokeWidth={1.9} aria-hidden="true" />
-            Pulihkan default
+            {t.reset}
           </button>
         </footer>
       </div>

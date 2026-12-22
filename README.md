@@ -1,70 +1,72 @@
 # Startpage Helium
 
-Startpage / new tab ringan untuk Helium Browser. Jam besar, pencarian cepat, quick links, dan catatan fokus dalam satu layar, dengan efek kaca CSS.
+A lightweight startpage / new tab for Helium Browser. A large clock, quick search, quick links, and a focus scratchpad on one screen, with a CSS glass effect.
 
 ![Preview](docs/preview.png)
 
-## Fitur
+## Features
 
-- Jam dan tanggal mengikuti bahasa & zona waktu perangkat. Detik tampil di kanan dan bisa disembunyikan dari Pengaturan.
-- Pencarian Google dengan prefix `gh:` (GitHub), `yt:` (YouTube), dan `r:` (Reddit).
-- Quick links kosong secara default; tambah/edit dari Pengaturan (maks. 8), ikon otomatis dari favicon situs, nama otomatis pakai domain kalau dikosongkan.
-- Scratchpad "Fokus hari ini" yang tersimpan otomatis.
-- Lokasi di top bar bisa diganti; kosongkan untuk memakai nama kota dari zona waktu.
-- 4 wallpaper, 6 warna aksen, posisi jam & quick links bisa diatur lewat offset X/Y dalam px (0 = tengah, positif = kanan/bawah).
-- Kaca CSS ringan (`backdrop-filter`), tanpa WebGL dan tanpa aset eksternal.
-- Semua pengaturan tersimpan di `localStorage` (`startpage.preferences.v1`).
+- Clock and date follow the selected language and your device time zone. Seconds sit to the right of the clock and can be hidden in Settings.
+- Google search with `gh:` (GitHub), `yt:` (YouTube), and `r:` (Reddit) prefixes.
+- Quick links are empty by default; add or edit up to 8 from Settings. Icons are fetched automatically from site favicons, and an empty name falls back to the domain.
+- Auto-saving "Today's focus" scratchpad.
+- Top bar location can be overridden; leave it empty to use the city name from your time zone.
+- 4 wallpapers, 6 accent colors, and manual X/Y pixel offsets for the clock and quick links (0 = center, positive = right/down).
+- English and Indonesian interface; English is the default. Dates follow the same language.
+- Lightweight CSS glass (`backdrop-filter`), no WebGL, no external assets.
+- All settings are stored in `localStorage` (`startpage.preferences.v1`).
 
-## Pengaturan
+## Settings
 
-Klik ikon pengaturan di kanan atas:
+Click the settings icon in the top right:
 
+- **Language**: English or Indonesian.
 - **Wallpaper**: Midnight, Ocean, Dusk, Graphite.
-- **Warna aksen**: 6 pilihan.
-- **Jam**: tampilkan/sembunyikan detik.
-- **Posisi jam & quick links**: input manual Geser X dan Geser Y (px).
-- **Lokasi di top bar**: teks bebas.
-- **Quick links**: tambah, edit nama/URL, hapus.
-- **Pulihkan default**: reset semua ke bawaan.
+- **Accent color**: 6 choices.
+- **Clock**: show or hide seconds.
+- **Clock & quick links position**: manual X and Y offset inputs in px.
+- **Top bar location**: free text.
+- **Quick links**: add, edit name/URL, remove.
+- **Restore defaults**: reset everything to the defaults.
 
-## Pakai sebagai ekstensi lokal
+## Use as a local extension
 
-Butuh Node.js 20+.
+Requires Node.js 20+.
 
 ```bash
 npm install
 npm run build
 ```
 
-Lalu buka `helium://extensions` (atau `chrome://extensions`), aktifkan **Developer mode**, klik **Load unpacked**, dan pilih folder `dist/`. Tab baru otomatis memakai startpage ini.
+Then open `helium://extensions` (or `chrome://extensions`), enable **Developer mode**, click **Load unpacked**, and select the `dist/` folder. New tabs will use this startpage automatically.
 
-Setiap habis mengubah kode, jalankan `npm run build` lalu klik **Reload** di kartu ekstensi.
+After changing code, run `npm run build` and click **Reload** on the extension card.
 
-Perintah lain:
+Other commands:
 
 ```bash
-npm run dev      # server pengembangan di http://localhost:5173
-npm run preview  # cek hasil build di http://localhost:4173
+npm run dev      # dev server at http://localhost:5173
+npm run preview  # preview the production build at http://localhost:4173
 npm run lint     # oxlint
 ```
 
-## Struktur singkat
+## Project structure
 
 ```text
 public/
-  manifest.json     # Manifest V3, override newtab ke index.html
-  theme-init.js     # set warna latar sebelum paint (script eksternal, aman CSP MV3)
-  icon.png          # ikon ekstensi putih (logo Helium)
+  manifest.json     # Manifest V3, overrides newtab to index.html
+  theme-init.js     # sets the background color before paint (external script, MV3 CSP safe)
+  icon.png          # white extension icon (Helium logo)
 src/
   components/       # TopBar, HeroCapsule, SearchField, QuickLinks, Scratchpad, SettingsPanel
-  lib/              # preferensi, pencarian, favicon, format waktu
+  lib/              # preferences, i18n, search, favicon, time formatting
   index.css
 docs/preview.png
 ```
 
-`vite.config.ts` memakai `base: './'` supaya aset relatif dan aman di-load dari `chrome-extension://`. Tidak ada script inline di `index.html`, jadi lolos CSP `script-src 'self'`.
+`vite.config.ts` uses `base: './'` so assets load with relative paths under `chrome-extension://`. There are no inline scripts in `index.html`, so it passes the `script-src 'self'` CSP.
 
-## Kredit
+## Credits
 
-- [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass) — referensi efek liquid glass.
-- [dickwu/apple-design-skill](https://github.com/dickwu/apple-design-skill) — referensi arah visual ala Apple HIG.
+- [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass) — liquid glass effect reference.
+- [dickwu/apple-design-skill](https://github.com/dickwu/apple-design-skill) — Apple HIG visual direction reference.

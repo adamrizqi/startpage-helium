@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Startpage Helium",
   "version": "1.0.0",
-  "description": "Startpage ringan: jam, pencarian cepat, tautan favorit, dan catatan fokus.",
+  "description": "A lightweight startpage: clock, quick search, favorite links, and focus notes.",
   "icons": {
     "16": "icon.png",
     "32": "icon.png",

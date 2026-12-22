@@ -1,12 +1,16 @@
 import { Check, Target } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import type { Language } from '../lib/i18n'
+import { strings } from '../lib/i18n'
 
 type Props = {
   value: string
+  language: Language
   onChange: (value: string) => void
 }
 
-export function Scratchpad({ value, onChange }: Props) {
+export function Scratchpad({ value, language, onChange }: Props) {
+  const t = strings(language)
   const [open, setOpen] = useState(false)
   const [savedValue, setSavedValue] = useState<string | null>(null)
 
@@ -19,12 +23,12 @@ export function Scratchpad({ value, onChange }: Props) {
   const saved = open && savedValue === value
 
   return (
-    <aside className="scratchpad glass-panel" data-open={open} aria-label="Catatan kilat">
+    <aside className="scratchpad glass-panel" data-open={open} aria-label={t.scratchpadAria}>
       <div className="scratchpad-head" aria-hidden={!open}>
-        <span className="scratchpad-title">Fokus hari ini</span>
+        <span className="scratchpad-title">{t.scratchpadTitle}</span>
         <span className="save-state" data-visible={saved}>
           <Check size={12} strokeWidth={2.4} aria-hidden="true" />
-          Tersimpan
+          {t.saved}
         </span>
       </div>
 
@@ -46,8 +50,8 @@ export function Scratchpad({ value, onChange }: Props) {
             }
           }}
           rows={1}
-          placeholder="Fokus hari ini — klik untuk menulis…"
-          aria-label="Fokus hari ini"
+          placeholder={t.scratchpadPlaceholder}
+          aria-label={t.scratchpadTitle}
           spellCheck={false}
         />
       </div>

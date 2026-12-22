@@ -1,20 +1,37 @@
-const locale =
-  typeof navigator !== 'undefined' && navigator.language
-    ? navigator.language
-    : 'id-ID'
+import type { Language } from './i18n'
 
-const fullDate = new Intl.DateTimeFormat(locale, {
-  weekday: 'long',
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-})
+const LOCALES: Record<Language, string> = {
+  en: 'en-US',
+  id: 'id-ID',
+}
 
-const shortDate = new Intl.DateTimeFormat(locale, {
-  weekday: 'short',
-  day: 'numeric',
-  month: 'short',
-})
+const fullDates: Record<Language, Intl.DateTimeFormat> = {
+  en: new Intl.DateTimeFormat(LOCALES.en, {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }),
+  id: new Intl.DateTimeFormat(LOCALES.id, {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }),
+}
+
+const shortDates: Record<Language, Intl.DateTimeFormat> = {
+  en: new Intl.DateTimeFormat(LOCALES.en, {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+  }),
+  id: new Intl.DateTimeFormat(LOCALES.id, {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+  }),
+}
 
 export function timeParts(date: Date): {
   hours: string
@@ -28,20 +45,20 @@ export function timeParts(date: Date): {
   }
 }
 
-export function formatFullDate(date: Date): string {
-  return fullDate.format(date).replace(/,/g, '')
+export function formatFullDate(date: Date, language: Language): string {
+  return fullDates[language].format(date).replace(/,/g, '')
 }
 
-export function formatShortDate(date: Date): string {
-  return shortDate.format(date).replace(/,/g, '')
+export function formatShortDate(date: Date, language: Language): string {
+  return shortDates[language].format(date).replace(/,/g, '')
 }
 
-export function localCity(): string {
+export function localCity(language: Language): string {
   try {
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
     const city = zone.split('/').pop() ?? zone
     return city.replace(/_/g, ' ')
   } catch {
-    return 'Lokal'
+    return language === 'id' ? 'Lokal' : 'Local'
   }
 }

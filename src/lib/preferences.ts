@@ -1,3 +1,5 @@
+import type { Language } from './i18n'
+
 type WallpaperId = 'midnight' | 'ocean' | 'dusk' | 'graphite'
 
 export type QuickLink = {
@@ -8,6 +10,7 @@ export type QuickLink = {
 
 export type Settings = {
   wallpaper: WallpaperId
+  language: Language
   accent: string
   location: string
   offsetX: number
@@ -76,6 +79,7 @@ export const ACCENTS = [
 export function defaultSettings(): Settings {
   return {
     wallpaper: 'midnight',
+    language: 'en',
     accent: ACCENTS[0].value,
     location: '',
     offsetX: 0,
@@ -112,15 +116,15 @@ export function toHref(url: string): string {
   return `https://${value}`
 }
 
-export function linkName(label: string, url: string): string {
+export function linkName(label: string, url: string, fallback = 'Link'): string {
   const value = label.trim()
   if (value) return value
   const href = toHref(url)
-  if (href === '#') return 'Tautan'
+  if (href === '#') return fallback
   try {
-    return new URL(href).hostname.replace(/^www\./i, '') || 'Tautan'
+    return new URL(href).hostname.replace(/^www\./i, '') || fallback
   } catch {
-    return 'Tautan'
+    return fallback
   }
 }
 
@@ -165,6 +169,7 @@ export function loadSettings(): Settings {
     const wallpaper = WALLPAPERS.some((item) => item.id === data.wallpaper)
       ? (data.wallpaper as WallpaperId)
       : fallback.wallpaper
+    const language: Language = data.language === 'id' ? 'id' : fallback.language
 
     const accent =
       typeof data.accent === 'string' && /^#[0-9a-f]{6}$/i.test(data.accent)
@@ -178,6 +183,7 @@ export function loadSettings(): Settings {
 
     return {
       wallpaper,
+      language,
       accent,
       location: typeof data.location === 'string' ? data.location.slice(0, 40) : '',
       offsetX,
