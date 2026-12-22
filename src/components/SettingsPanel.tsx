@@ -42,8 +42,6 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
   useEffect(() => {
     if (!open) return
 
-    const previouslyFocused = document.activeElement as HTMLElement | null
-
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault()
@@ -78,7 +76,10 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
     return () => {
       window.removeEventListener('keydown', onKeyDown)
       window.cancelAnimationFrame(frame)
-      previouslyFocused?.focus?.({ preventScroll: true })
+      // Kembalikan fokus ke kolom pencarian, bukan tombol pengaturan.
+      document
+        .querySelector<HTMLInputElement>('.search-input')
+        ?.focus({ preventScroll: true })
     }
   }, [open])
 
