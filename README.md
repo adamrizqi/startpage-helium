@@ -22,7 +22,7 @@ A lightweight startpage / new tab for Helium Browser. A large clock, quick searc
 
 ## Download
 
-1. Download `startpage-helium-v1.0.0.zip` from [Releases](https://github.com/adamrizqi/startpage-helium/releases/latest).
+1. Download `startpage-helium-v1.1.0.zip` from [Releases](https://github.com/adamrizqi/startpage-helium/releases/latest).
 2. Extract the ZIP to a folder you want to keep.
 3. Open `helium://extensions` (or `chrome://extensions`), enable **Developer mode**, click **Load unpacked**, and select the extracted folder (the one containing `manifest.json`).
 4. Open a new tab. The startpage is now active.
