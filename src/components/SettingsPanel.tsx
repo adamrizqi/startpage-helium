@@ -65,6 +65,7 @@ export function SettingsPanel({
   const [offsetY, setOffsetY] = useState(String(settings.offsetY))
   const [backgroundBusy, setBackgroundBusy] = useState(false)
   const [backgroundError, setBackgroundError] = useState<string | null>(null)
+  const [confirmReset, setConfirmReset] = useState(false)
 
   // Ref agar effect fokus tidak jalan ulang tiap settings berubah.
   useEffect(() => {
@@ -73,6 +74,7 @@ export function SettingsPanel({
 
   useEffect(() => {
     if (!open) return
+    setConfirmReset(false)
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -166,6 +168,15 @@ export function SettingsPanel({
 
   const removeBackground = () => {
     setBackgroundError(null)
+    onBackgroundChange(null)
+  }
+
+  const restoreDefaults = () => {
+    setOffsetX('0')
+    setOffsetY('0')
+    setBackgroundError(null)
+    setConfirmReset(false)
+    onChange(defaultSettings())
     onBackgroundChange(null)
   }
 
@@ -486,20 +497,40 @@ export function SettingsPanel({
 
         <footer className="settings-footer">
           <p className="settings-footnote">{t.footnote}</p>
-          <button
-            type="button"
-            className="reset-button"
-            onClick={() => {
-              setOffsetX('0')
-              setOffsetY('0')
-              setBackgroundError(null)
-              onChange(defaultSettings())
-              onBackgroundChange(null)
-            }}
-          >
-            <RotateCcw size={14} strokeWidth={1.9} aria-hidden="true" />
-            {t.reset}
-          </button>
+          {confirmReset ? (
+            <div
+              className="reset-confirm"
+              role="group"
+              aria-label={t.resetConfirm}
+            >
+              <span className="reset-confirm-text">{t.resetConfirm}</span>
+              <button
+                type="button"
+                className="reset-button reset-button--danger"
+                onClick={restoreDefaults}
+              >
+                <RotateCcw size={14} strokeWidth={1.9} aria-hidden="true" />
+                {t.resetConfirmAction}
+              </button>
+              <button
+                type="button"
+                className="reset-button"
+                onClick={() => setConfirmReset(false)}
+                autoFocus
+              >
+                {t.resetCancel}
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              className="reset-button"
+              onClick={() => setConfirmReset(true)}
+            >
+              <RotateCcw size={14} strokeWidth={1.9} aria-hidden="true" />
+              {t.reset}
+            </button>
+          )}
         </footer>
       </div>
     </div>

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react'
 import { HeroCapsule } from './components/HeroCapsule'
 import { QuickLinks } from './components/QuickLinks'
-import { Scratchpad } from './components/Scratchpad'
+import { Scratchpad, type SaveState } from './components/Scratchpad'
 import { SettingsPanel } from './components/SettingsPanel'
 import { TopBar } from './components/TopBar'
 import {
@@ -20,6 +20,7 @@ export default function App() {
   const [settings, setSettings] = useState<Settings>(loadSettings)
   const [background, setBackground] = useState<string | null>(loadBackground)
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [saveState, setSaveState] = useState<SaveState>('idle')
   const [now, setNow] = useState(() => new Date())
 
   const wallpaper = useMemo(
@@ -53,9 +54,34 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    const timer = window.setTimeout(() => saveSettings(settings), 200)
+    setSaveState('idle')
+    const timer = window.setTimeout(() => {
+      setSaveState(saveSettings(settings) ? 'saved' : 'error')
+    }, 200)
     return () => window.clearTimeout(timer)
   }, [settings])
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.repeat) return
+      if (event.key !== ',' || event.altKey) return
+      if (settingsOpen) return
+
+      const target = event.target
+      const typing =
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        (target instanceof HTMLElement && target.isContentEditable)
+      const modified = event.ctrlKey || event.metaKey
+      if (typing && !modified) return
+
+      event.preventDefault()
+      setSettingsOpen(true)
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [settingsOpen])
 
   useEffect(() => {
     document
@@ -106,12 +132,17 @@ export default function App() {
           showSeconds={settings.showSeconds}
           language={settings.language}
         />
-        <QuickLinks links={settings.links} language={settings.language} />
+        <QuickLinks
+          links={settings.links}
+          language={settings.language}
+          onOpenSettings={() => setSettingsOpen(true)}
+        />
       </main>
 
       <Scratchpad
         value={settings.goal}
         language={settings.language}
+        saveState={saveState}
         onChange={(goal) =>
           setSettings((current) => ({ ...current, goal }))
         }

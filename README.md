@@ -10,14 +10,14 @@ A lightweight startpage / new tab for Helium Browser. A large clock, quick searc
 ## Features
 
 - Clock and date follow the selected language and your device time zone. The date omits the year, and seconds sit to the right of the clock and can be hidden in Settings.
-- Google search with `gh:` (GitHub), `yt:` (YouTube), and `r:` (Reddit) prefixes.
-- Quick links are empty by default; add or edit up to 8 from Settings. Icons are fetched automatically from site favicons, and an empty name falls back to the domain.
+- Google search with `gh:` (GitHub), `yt:` (YouTube), and `r:` (Reddit) prefixes. Typing a URL opens it directly.
+- Quick links are empty by default; add or edit up to 8 from Settings. Icons come from each site's favicon (trying the site's `/favicon.ico`, then Google and DuckDuckGo icon services), falling back to the first letter if none loads; an empty name falls back to the domain.
 - Auto-saving "Today's focus" scratchpad.
 - Top bar location can be overridden; leave it empty to use the city name from your time zone.
 - 4 wallpapers, 6 accent colors, and manual X/Y pixel offsets for the clock and quick links (0 = center, positive = right/down).
 - Custom background image upload (JPG, PNG, WebP, GIF, or AVIF). Images are resized to max 1920 px, compressed, and stored locally in `localStorage`.
 - English and Indonesian interface; English is the default. Dates follow the same language.
-- Lightweight CSS glass (`backdrop-filter`), no WebGL, no external assets.
+- Lightweight CSS glass (`backdrop-filter`), no WebGL, and no bundled external assets. The only network requests are quick-link favicons (and the Google search you submit).
 - All settings are stored in `localStorage` (`startpage.preferences.v1`); a custom background uses its own key (`startpage.background.v1`).
 
 ## Download (no Node.js)
@@ -52,7 +52,7 @@ npm run lint     # oxlint
 
 ## Settings
 
-Click the settings icon in the top right:
+Click the settings icon in the top right, or press `,` (or `Ctrl+,`) when not typing:
 
 - **Language**: English or Indonesian.
 - **Wallpaper**: Midnight, Ocean, Dusk, Graphite.
@@ -62,7 +62,7 @@ Click the settings icon in the top right:
 - **Clock & quick links position**: manual X and Y offset inputs in px.
 - **Top bar location**: free text.
 - **Quick links**: add, edit name/URL, remove.
-- **Restore defaults**: reset everything to the defaults.
+- **Restore defaults**: reset everything to the defaults (asks for confirmation).
 
 ## Project structure
 
@@ -73,7 +73,7 @@ public/
   icon.png          # white extension icon (Helium logo)
 src/
   components/       # TopBar, HeroCapsule, SearchField, QuickLinks, Scratchpad, SettingsPanel
-  lib/              # preferences, i18n, background, search, favicon, time formatting
+  lib/              # preferences, i18n, background, search, time formatting
   index.css
 docs/preview.png
 LICENSE

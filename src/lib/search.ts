@@ -14,8 +14,8 @@ export const SEARCH_SERVICES: SearchService[] = [
     id: 'google',
     label: 'Google',
     placeholder: {
-      en: 'Search Google, or type gh: · yt: · r:',
-      id: 'Cari di Google, atau ketik gh: · yt: · r:',
+      en: 'Search or enter a URL…',
+      id: 'Cari atau masukkan URL…',
     },
   },
   {
@@ -48,6 +48,17 @@ export const SEARCH_SERVICES: SearchService[] = [
 ]
 
 const PREFIX_RE = /^(gh|yt|r):\s*(.*)$/i
+const URL_SCHEME_RE = /^https?:\/\//i
+const LOCALHOST_RE = /^(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?(?:[/?#]\S*)?$/i
+const DOMAIN_RE =
+  /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*\.[a-z]{2,}(?::\d+)?(?:[/?#]\S*)?$/i
+
+function looksLikeUrl(value: string): boolean {
+  if (!value || /\s/.test(value)) return false
+  if (URL_SCHEME_RE.test(value)) return true
+  if (LOCALHOST_RE.test(value)) return true
+  return DOMAIN_RE.test(value)
+}
 
 type ParsedQuery = {
   explicit: boolean
@@ -73,8 +84,13 @@ export function parseQuery(raw: string): ParsedQuery {
 }
 
 export function buildSearchUrl(raw: string): string | null {
-  const { service, query } = parseQuery(raw)
+  const { explicit, service, query } = parseQuery(raw)
   if (!query) return null
+
+  // Teks biasa yang berbentuk URL dibuka langsung, bukan dicari.
+  if (!explicit && looksLikeUrl(query)) {
+    return URL_SCHEME_RE.test(query) ? query : `https://${query}`
+  }
 
   const encoded = encodeURIComponent(query)
 

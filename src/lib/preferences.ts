@@ -112,6 +112,7 @@ export function wallpaperById(id: WallpaperId): Wallpaper {
 export function toHref(url: string): string {
   const value = url.trim()
   if (!value) return '#'
+  if (/^(javascript|data|vbscript):/i.test(value)) return '#'
   if (/^[a-z][a-z\d+.-]*:/i.test(value)) return value
   return `https://${value}`
 }
@@ -198,10 +199,12 @@ export function loadSettings(): Settings {
   }
 }
 
-export function saveSettings(settings: Settings): void {
+export function saveSettings(settings: Settings): boolean {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
+    return true
   } catch {
     // Private mode atau kuota penuh: halaman tetap jalan tanpa persistensi.
+    return false
   }
 }

@@ -29,7 +29,8 @@ export function SearchField({ language }: Props) {
       const active = document.activeElement
       if (
         active instanceof HTMLInputElement ||
-        active instanceof HTMLTextAreaElement
+        active instanceof HTMLTextAreaElement ||
+        (active instanceof HTMLElement && active.isContentEditable)
       ) {
         return
       }
@@ -55,7 +56,11 @@ export function SearchField({ language }: Props) {
   const submit = (event: React.FormEvent) => {
     event.preventDefault()
     const url = buildSearchUrl(value)
-    if (url) window.location.assign(url)
+    if (!url) {
+      inputRef.current?.focus({ preventScroll: true })
+      return
+    }
+    window.location.assign(url)
   }
 
   const placeholder = parsed.explicit
@@ -93,6 +98,7 @@ export function SearchField({ language }: Props) {
           type="submit"
           className="search-submit"
           aria-label={t.searchOn(parsed.service.label)}
+          disabled={parsed.query.length === 0}
         >
           <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />
         </button>

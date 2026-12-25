@@ -30,7 +30,7 @@ export function TopBar({ now, location, language, onOpenSettings }: Props) {
           className="icon-button glass-lite"
           onClick={onOpenSettings}
           aria-label={t.openSettings}
-          title={t.settings}
+          title={`${t.settings} (Ctrl+,)`}
         >
           <Settings2 size={17} strokeWidth={1.8} aria-hidden="true" />
         </button>
